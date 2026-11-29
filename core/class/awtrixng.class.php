@@ -205,21 +205,21 @@ class awtrixng extends eqLogic {
         elseif (isset($raw['ldr_raw']) && is_numeric($raw['ldr_raw'])) $luxVal = floatval($raw['ldr_raw']);
         $hasLux = ($luxVal !== null && $luxVal >= 0) || !empty($v1Capabilities['sensors']['light']);
 
-        // 3. Temperatura
+        // 3. Temperatura (incluye sensores AHT10/AHT20 de AWTRIX NG v1.3.0+)
         $tempVal = null;
         if (isset($raw['temperature']) && is_numeric($raw['temperature'])) $tempVal = round(floatval($raw['temperature']), 1);
         elseif (isset($sensorsBlock['temperature']) && is_numeric($sensorsBlock['temperature'])) $tempVal = round(floatval($sensorsBlock['temperature']), 1);
         elseif (isset($sensorsBlock['temp']) && is_numeric($sensorsBlock['temp'])) $tempVal = round(floatval($sensorsBlock['temp']), 1);
         elseif (isset($raw['temp']) && is_numeric($raw['temp'])) $tempVal = round(floatval($raw['temp']), 1);
-        $hasTemp = ($tempVal !== null && $tempVal > -40 && $tempVal != 0);
+        $hasTemp = ($tempVal !== null && $tempVal > -40 && $tempVal != 0) || !empty($v1Capabilities['sensors']['temperature']);
 
-        // 4. Humedad
+        // 4. Humedad (incluye sensores AHT10/AHT20 de AWTRIX NG v1.3.0+)
         $humVal = null;
         if (isset($raw['humidity']) && is_numeric($raw['humidity'])) $humVal = round(floatval($raw['humidity']), 1);
         elseif (isset($sensorsBlock['humidity']) && is_numeric($sensorsBlock['humidity'])) $humVal = round(floatval($sensorsBlock['humidity']), 1);
         elseif (isset($sensorsBlock['hum']) && is_numeric($sensorsBlock['hum'])) $humVal = round(floatval($sensorsBlock['hum']), 1);
         elseif (isset($raw['hum']) && is_numeric($raw['hum'])) $humVal = round(floatval($raw['hum']), 1);
-        $hasHumidity = ($humVal !== null && $humVal > 0);
+        $hasHumidity = ($humVal !== null && $humVal > 0) || !empty($v1Capabilities['sensors']['humidity']);
 
         // 5. Audio / TTS
         $hasAudioTts = ($model === '52x16') || !empty($v1Capabilities['audio']['speech']) || !empty($v1Capabilities['audio']['mp3']) || !empty($raw['audio']) || !empty($raw['tts']);

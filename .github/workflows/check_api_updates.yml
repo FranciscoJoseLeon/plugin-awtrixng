@@ -1,4 +1,4 @@
-name: Awtrix API & Firmware Watcher
+name: Awtrix API & Firmware Watcher (Private)
 
 on:
   schedule:
@@ -11,11 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Restore watcher state cache
+        uses: actions/cache@v4
+        with:
+          path: tools/.api_state.json
+          key: awtrix-api-state-${{ github.run_id }}
+          restore-keys: |
+            awtrix-api-state-
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -28,13 +35,42 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python tools/check_api_updates.py
+          if [ -f tools/last_api_report.md ]; then
+            cat tools/last_api_report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
 
-      - name: Create issue on Awtrix API changes
+      - name: Upload private report artifact
         if: steps.checker.outputs.changes_detected == 'true'
-        uses: peter-evans/create-issue-from-file@v5
+        uses: actions/upload-artifact@v4
         with:
-          title: "🔔 [Awtrix API] Cambios detectados (${{ steps.checker.outputs.summary_tags }})"
-          content-filepath: ./tools/last_api_report.md
-          labels: |
-            api-update
-          assignees: ${{ github.repository_owner }}
+          name: awtrix-api-report
+          path: tools/last_api_report.md
+          retention-days: 30
+
+      - name: Send private Telegram notification (if configured)
+        if: steps.checker.outputs.changes_detected == 'true' && secrets.TELEGRAM_BOT_TOKEN != '' && secrets.TELEGRAM_CHAT_ID != ''
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MSG=$(cat tools/last_api_summary.txt)
+          curl -sS -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+            -d "chat_id=${TG_CHAT_ID}" \
+            --data-urlencode "text=🔔 AwtrixNG Watcher (${{ steps.checker.outputs.summary_tags }}):
+          ${MSG}
+
+          Informe completo en Actions: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Send private Email notification (if configured)
+        if: steps.checker.outputs.changes_detected == 'true' && secrets.NOTIFY_EMAIL != '' && secrets.SMTP_SERVER != ''
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.SMTP_SERVER }}
+          server_port: ${{ secrets.SMTP_PORT || 587 }}
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: "🔔 [AwtrixNG] Actualización detectada (${{ steps.checker.outputs.summary_tags }})"
+          to: ${{ secrets.NOTIFY_EMAIL }}
+          from: "AwtrixNG Watcher <${{ secrets.SMTP_USERNAME }}>"
+          body: file://tools/last_api_report.md
+          content_type: text/markdown
