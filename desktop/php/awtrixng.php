@@ -121,18 +121,31 @@ foreach ($eqLogics as $eqLogicItem) {
 
     <!-- Detail Form -->
     <div class="col-xs-12 col-md-9 col-lg-10 eqLogic" style="border-left: solid 1px #EEE; padding-left: 25px; display: none;">
-        <a class="btn btn-sm btn-default pull-right eqLogicAction" data-action="copy" title="{{Crea un nuevo panel duplicando este}}"><i class="fas fa-clone"></i> {{Duplicar Equipo}}</a>
-        <a class="btn btn-sm btn-warning pull-right" id="bt_openCopyConfigModal" style="margin-right: 5px;" title="{{Copia la configuración e información de este panel a otro(s) panel(es) sin sobrescribir su IP ni su tamaño}}"><i class="fas fa-exchange-alt"></i> {{Copiar Config entre Paneles}}</a>
-        <a class="btn btn-sm btn-primary pull-right" id="bt_openBackupRestorePanel" style="margin-right: 5px;" title="{{Crear o restaurar una copia de seguridad de este panel o de todos los paneles}}"><i class="fas fa-archive"></i> {{Backup / Restaurar}}</a>
-        <a class="btn btn-sm btn-info pull-right" id="bt_openPanelWebserverTop" style="margin-right: 5px;" title="{{Abrir la interfaz web interna de esta pantalla Awtrix a través de su IP}}"><i class="fas fa-external-link-alt"></i> {{Webserver Pantalla}}</a>
-        <a class="btn btn-sm btn-default pull-right" id="bt_openPluginLogsDetail" style="margin-right: 5px;" title="{{Ver registros y logs del plugin Awtrix NG}}"><i class="far fa-file-alt"></i> {{Logs}}</a>
-        <a class="btn btn-sm btn-default pull-right eqLogicAction" data-action="configure"><i class="fas fa-cogs"></i> {{Configuración Avanzada}}</a>
-        <a class="btn btn-sm btn-success pull-right eqLogicAction" data-action="save"><i class="fas fa-check-circle"></i> {{Guardar}}</a>
-        <a class="btn btn-sm btn-danger pull-right eqLogicAction" data-action="remove"><i class="fas fa-minus-circle"></i> {{Eliminar}}</a>
-        <a class="btn btn-sm btn-info pull-right" href="https://blueforcer.github.io/awtrix-ng/esp32/" target="_blank" style="margin-right: 5px;"><i class="fas fa-book-reader"></i> {{Get Started}}</a>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <a class="btn btn-sm btn-default eqLogicAction" data-action="returnToThumbnailDisplay"><i class="fas fa-arrow-circle-left"></i> {{Volver}}</a>
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-tools"></i> {{Herramientas}} <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-right">
+                        <li><a href="#" id="bt_openPanelWebserverTop" title="{{Abrir la interfaz web interna de esta pantalla Awtrix a través de su IP}}"><i class="fas fa-external-link-alt"></i> {{Webserver Pantalla}}</a></li>
+                        <li><a href="#" id="bt_openPluginLogsDetail" title="{{Ver registros y logs del plugin Awtrix NG}}"><i class="far fa-file-alt"></i> {{Logs}}</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#" id="bt_openCopyConfigModal" title="{{Copia la configuración e información de este panel a otro(s) panel(es) sin sobrescribir su IP ni su tamaño}}"><i class="fas fa-exchange-alt"></i> {{Copiar Config entre Paneles}}</a></li>
+                        <li><a href="#" id="bt_openBackupRestorePanel" title="{{Crear o restaurar una copia de seguridad de este panel o de todos los paneles}}"><i class="fas fa-archive"></i> {{Backup / Restaurar}}</a></li>
+                        <li><a href="#" class="eqLogicAction" data-action="copy" title="{{Crea un nuevo panel duplicando este}}"><i class="fas fa-clone"></i> {{Duplicar Equipo}}</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="https://blueforcer.github.io/awtrix-ng/esp32/" target="_blank"><i class="fas fa-book-reader"></i> {{Get Started}}</a></li>
+                    </ul>
+                </div>
+                <a class="btn btn-sm btn-default eqLogicAction" data-action="configure"><i class="fas fa-cogs"></i> {{Configuración Avanzada}}</a>
+                <a class="btn btn-sm btn-success eqLogicAction" data-action="save"><i class="fas fa-check-circle"></i> {{Guardar}}</a>
+                <a class="btn btn-sm btn-danger eqLogicAction" data-action="remove"><i class="fas fa-minus-circle"></i> {{Eliminar}}</a>
+            </div>
+        </div>
 
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation"><a href="#" class="eqLogicAction" aria-controls="home" role="tab" data-toggle="tab" data-action="returnToThumbnailDisplay"><i class="fas fa-arrow-circle-left"></i></a></li>
             <li role="presentation" class="active"><a href="#eqlogictab" aria-controls="home" role="tab" data-toggle="tab"><i class="fas fa-tachometer-alt"></i> {{Equipo, IP y Tamaño}}</a></li>
             <li role="presentation"><a href="#panelinfotab" aria-controls="panelinfo" role="tab" data-toggle="tab"><i class="fas fa-layer-group"></i> {{Información de este Panel (Carrusel)}}</a></li>
             <li role="presentation"><a href="#quicktesttab" aria-controls="home" role="tab" data-toggle="tab"><i class="fas fa-paper-plane"></i> {{Probador en Vivo}}</a></li>
@@ -143,6 +156,12 @@ foreach ($eqLogics as $eqLogicItem) {
         <div class="tab-content" style="height:calc(100% - 50px);overflow:auto;overflow-x: hidden;">
             <!-- Tab 1: Equipment Configuration -->
             <div role="tabpanel" class="tab-pane active" id="eqlogictab">
+                <style>
+                    #eqlogictab .help-block {
+                        color: inherit;
+                        opacity: 0.78;
+                    }
+                </style>
                 <br/>
                 <form class="form-horizontal">
                     <fieldset>
@@ -219,10 +238,10 @@ foreach ($eqLogics as $eqLogicItem) {
                                     <input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="auto_detect_hardware" id="chk_auto_detect_hardware" checked/>
                                     <strong>{{Obtener automáticamente el tamaño de la matriz LED, el modelo y los sensores instalados cuando se establezca comunicación}}</strong>
                                 </label>
-                                <div id="div_detected_hardware_summary" class="well well-sm" style="margin-top: 10px; margin-bottom: 0; background: #f0fdf4; border: 1px solid #86efac; display: none;">
-                                    <div style="font-size: 12px; color: #166534; margin-bottom: 6px;">
+                                <div id="div_detected_hardware_summary" class="well well-sm" style="margin-top: 10px; margin-bottom: 0; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4); display: none;">
+                                    <div style="font-size: 12px; color: #22c55e; margin-bottom: 6px;">
                                         <i class="fas fa-check-circle"></i> <strong>{{Hardware Detectado Automáticamente desde el Panel}}:</strong>
-                                        <span id="span_detected_fw_host" style="margin-left: 6px; color: #15803d;"></span>
+                                        <span id="span_detected_fw_host" style="margin-left: 6px; color: inherit; opacity: 0.9;"></span>
                                     </div>
                                     <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;" id="div_detected_badges">
                                     </div>
@@ -393,11 +412,15 @@ foreach ($eqLogics as $eqLogicItem) {
                         </div>
 
                         <!-- Multi-Panel Copy Configuration Section -->
-                        <legend><i class="fas fa-exchange-alt"></i> {{Gestión Multi-Panel: Copiar Configuración a / desde otro Panel}}</legend>
+                        <legend style="cursor: pointer; user-select: none;" data-toggle="collapse" data-target="#collapse_multipanel_section">
+                            <i class="fas fa-exchange-alt"></i> {{Gestión Multi-Panel: Copiar Configuración a / desde otro Panel}}
+                            <i class="fas fa-chevron-down pull-right" style="font-size: 12px; margin-top: 4px; opacity: 0.7;"></i>
+                        </legend>
+                        <div id="collapse_multipanel_section" class="collapse">
                         <div class="form-group">
                             <label class="col-sm-3 control-label">{{Clonar Configuración entre Paneles}}</label>
                             <div class="col-sm-8">
-                                <div class="well well-sm" style="margin-bottom: 0; background: #fcfcfc; border-left: 4px solid #f0ad4e;">
+                                <div class="well well-sm" style="margin-bottom: 0; background: rgba(240, 173, 78, 0.08); border: 1px solid rgba(240, 173, 78, 0.35); border-left: 4px solid #f0ad4e;">
                                     <p style="font-size: 12px; margin-bottom: 10px;">
                                         <i class="fas fa-info-circle"></i> {{Cada panel tiene su propia <strong>dirección IP</strong> y su propio <strong>tamaño de pantalla</strong>, y puede mostrar información distinta. Si quieres que otro panel (o todos) muestre exactamente la misma configuración e información que este, cópiala con un clic <strong>sin perder la IP ni el tamaño de cada panel</strong>:}}
                                     </p>
@@ -415,17 +438,19 @@ foreach ($eqLogics as $eqLogicItem) {
                                 </div>
                             </div>
                         </div>
+                        </div>
 
                     </fieldset>
                 </form>
 
                 <!-- Interactive Command Tester & Live Visualizer -->
                 <div class="well well-sm" id="awtrix_cmd_tester_box" style="margin-top: 15px; border-left: 4px solid #5bc0de; display: none;">
-                    <div style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;">
-                        <div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;">
+                        <div style="cursor: pointer;" data-toggle="collapse" data-target="#collapse_cmd_tester_body">
                             <h4 style="margin: 0 0 4px 0;">
                                 <i class="fas fa-vial text-info"></i> {{Prueba los comandos disponibles}}
                                 <span id="awtrix_tester_fw_badge" class="label label-info" style="font-size: 11px; margin-left: 6px; vertical-align: middle;"></span>
+                                <i class="fas fa-chevron-down" style="font-size: 11px; margin-left: 6px; opacity: 0.7;"></i>
                             </h4>
                             <span class="help-block" style="margin: 0; font-size: 12px;">{{Comandos personalizados según el firmware y hardware de este panel, con visualizador en vivo de lo que muestra ahora mismo el dispositivo.}}</span>
                         </div>
@@ -439,6 +464,7 @@ foreach ($eqLogics as $eqLogicItem) {
                         </div>
                     </div>
 
+                    <div id="collapse_cmd_tester_body" class="collapse" style="margin-top: 10px;">
                     <!-- Live Device Screen Visualizer -->
                     <div id="awtrix_tester_live_wrap" style="background: #141413; border-radius: 8px; padding: 8px 12px; margin: 0 auto 12px auto; border: 1px solid #2b2b29; width: fit-content; max-width: 100%;">
                         <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 6px; font-size: 11px; color: #bbb;">
@@ -476,6 +502,7 @@ foreach ($eqLogics as $eqLogicItem) {
                     </div>
                     <div id="div_awtrix_cmd_tester_help" class="alert alert-info" style="margin-bottom: 0; padding: 8px 12px; font-size: 12px; display: none;"></div>
                     <div id="div_awtrix_cmd_tester_presets" style="display: none; gap: 6px; flex-wrap: wrap; margin-top: 8px;"></div>
+                    </div>
                 </div>
             </div>
 
@@ -486,6 +513,11 @@ foreach ($eqLogics as $eqLogicItem) {
                     <div>
                         <i class="fas fa-layer-group"></i> <strong>{{Información Mostrada en ESTE Panel}}</strong>: 
                         {{Define qué datos o sensores de Jeedom rotan en el carrusel de este panel específico. Cada panel puede mostrar información totalmente distinta, o puedes copiarla de un panel a otro si quieres que muestren lo mismo.}}
+                        <ul style="margin: 6px 0 0 18px; padding: 0; font-size: 12px;">
+                            <li>{{Actualización automática: si Auto-refrescar está activo, el plugin evalúa los comandos #...# y actualiza estas pantallas cada minuto (cron).}}</li>
+                            <li>{{Activar / desactivar: al desmarcar Activo y guardar, la app se elimina automáticamente de la pantalla.}}</li>
+                            <li>{{Diferencia con escenarios: usa esta pestaña para datos fijos o sensores en tiempo real. Para mensajes condicionales usa un escenario y no repitas el mismo ID App en ambos sitios.}}</li>
+                        </ul>
                     </div>
                     <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                         <button type="button" class="btn btn-sm btn-primary" id="bt_addPanelApp">
@@ -547,6 +579,18 @@ foreach ($eqLogics as $eqLogicItem) {
 
             <!-- Tab 3: Live Quick Test Studio -->
             <div role="tabpanel" class="tab-pane" id="quicktesttab">
+                <style>
+                    #quicktesttab .help-block {
+                        color: inherit;
+                        opacity: 0.78;
+                    }
+                    @media (min-width: 992px) {
+                        #quicktesttab .awtrix-sticky-preview {
+                            position: sticky;
+                            top: 15px;
+                        }
+                    }
+                </style>
                 <br/>
                 <div class="alert alert-info">
                     <i class="fas fa-info-circle"></i> <strong>{{Probador en Vivo}}</strong>: {{Comprueba al instante cómo se ve tu mensaje en este panel Awtrix NG (o envíalo a todos tus paneles a la vez) sin necesidad de crear un escenario.}}
@@ -679,13 +723,18 @@ foreach ($eqLogics as $eqLogicItem) {
                                         <strong>{{Asistente de Escenarios Jeedom}}</strong>
                                         <small style="color: #94a3b8; font-weight: normal;">({{Edita texto e icono, pruébalo y cópialo directamente al escenario}})</small>
                                     </span>
-                                    <div class="btn-group btn-group-xs" role="group" id="scenario_snippet_type">
-                                        <button type="button" class="btn btn-primary active" data-type="custom_app">
-                                            <i class="fas fa-layer-group"></i> {{App Carrusel}}
+                                    <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+                                        <button type="button" class="btn btn-xs btn-default" id="bt_syncFromQuickTest" title="{{Copia el texto, icono y color del Probador en Vivo de arriba}}">
+                                            <i class="fas fa-arrow-down"></i> {{Importar del Probador}}
                                         </button>
-                                        <button type="button" class="btn btn-default" data-type="notify">
-                                            <i class="fas fa-bell"></i> {{Notificación Popup}}
-                                        </button>
+                                        <div class="btn-group btn-group-xs" role="group" id="scenario_snippet_type">
+                                            <button type="button" class="btn btn-primary active" data-type="custom_app">
+                                                <i class="fas fa-layer-group"></i> {{App Carrusel}}
+                                            </button>
+                                            <button type="button" class="btn btn-default" data-type="notify">
+                                                <i class="fas fa-bell"></i> {{Notificación Popup}}
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -799,7 +848,7 @@ foreach ($eqLogics as $eqLogicItem) {
                     </div>
 
                     <!-- Live Matrix Simulation Preview (Exact Awtrix NG LED Matrix) -->
-                    <div class="col-md-5">
+                    <div class="col-md-5 awtrix-sticky-preview">
                         <style>
                             .awtrix-device-chassis {
                                 background: #ffffff;

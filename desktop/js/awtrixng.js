@@ -890,6 +890,19 @@ $(document).on('click', '#bt_test_snippet_on_screen', function() {
     }
 });
 
+$(document).on('click', '#bt_syncFromQuickTest', function() {
+    var txt = $('#test_msg_text').val() || '';
+    var icon = $('#test_msg_icon').val() || '';
+    var color = ($('#test_msg_color').val() || '#FFFFFF').toUpperCase();
+    $('#input_snippet_text').val(txt);
+    $('#input_snippet_icon').val(icon);
+    $('#input_snippet_color').val(color);
+    if (/^#[0-9a-fA-F]{6}$/.test(color)) {
+        $('#input_snippet_color_picker').val(color);
+    }
+    updateScenarioSnippet();
+});
+
 $(document).on('click', '#bt_copyScenarioSnippet', function() {
     var cmd = $('#snippet_scenario_cmd').text();
     var title = $('#snippet_scenario_title').text();
