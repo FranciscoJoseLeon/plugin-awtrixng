@@ -1,8 +1,8 @@
 {
   "id": "awtrixng",
   "name": "Awtrix NG Matrix LED",
-  "pluginVersion": "0.9.0",
-  "version": "0.9.0",
+  "pluginVersion": "0.9.1",
+  "version": "0.9.1",
   "description": {
     "fr_FR": "Intégration complète pour horloges matricielles LED Awtrix Light et Awtrix NG (Ulanzi TC001, Ulanzi TC002, ESP32). Contrôle des notifications, carrousel d'applications, luminosité, capteurs (batterie, lumière LDR, température) et mélodies via HTTP REST ou MQTT.",
     "en_US": "Complete integration for Awtrix Light and Awtrix NG LED pixel matrix clocks (Ulanzi TC001, Ulanzi TC002, ESP32). Control notifications, custom app carousel, brightness, sensors (battery, ambient light, temperature), and melodies via HTTP REST or MQTT.",

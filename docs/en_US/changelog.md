@@ -4,6 +4,15 @@
 >
 > If there is no specific information about an update, it is solely due to documentation, translation, or minor text improvements.
 
+## Version 0.9.1 (2026-11-29) - Beta Release
+
+- **Reorganized Top Toolbar**: grouped secondary utilities under a **Tools** dropdown so tabs always stay on a single clean row.
+- **Dark & Light Theme Readability**: fixed background and contrast issues in the *Equipment, IP & Size* tab, detected hardware box, multi-panel section, and help texts.
+- **Cleaner *Equipment, IP & Size* Tab**: made secondary sections (*Multi-Panel Copy* and *Command Tester*) collapsible by default.
+- ***Panel Information (Carousel)* Tab**: added on-screen explanation covering automatic *cron* updates, auto-removal when disabled, and how it differs from scenarios.
+- **Live Tester & Scenario Assistant**: sticky LED matrix preview while scrolling and new **Import from Tester** button to copy text, icon, and color in one click.
+- **Jeedom Guidelines Compliance**: removed unnecessary closing PHP tags and duplicate icon file.
+
 ## Version 0.9.0 (2026-11-15) - Beta Release
 
 - **Full AWTRIX NG & AWTRIX 3 / Legacy Compatibility**: automatic firmware and matrix detection, smart audio routing (`/api/sound` for MP3 and `/api/rtttl` for RTTTL on AWTRIX 3), live screen capture (`/api/v1/display/screen` and `/api/screen`), and clear notice for `tts` (AWTRIX NG only).

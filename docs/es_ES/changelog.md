@@ -4,6 +4,15 @@
 >
 > Si no hay información específica sobre una actualización, se debe únicamente a mejoras de documentación, traducciones o textos menores.
 
+## Versión 0.9.1 (29/11/2026) - Versión Beta
+
+- **Barra superior reorganizada**: menú desplegable **Herramientas** para utilidades secundarias, manteniendo las pestañas siempre alineadas en una sola fila.
+- **Legibilidad en tema oscuro y claro**: corregidos fondos y contrastes en la pestaña *Equipo, IP y Tamaño*, cuadros de hardware detectado, gestión multi-panel y textos de ayuda.
+- **Pestaña *Equipo, IP y Tamaño* más limpia**: secciones avanzadas (*Gestión Multi-Panel* y *Prueba de comandos*) colapsables por defecto.
+- **Pestaña *Información del Panel (Carrusel)***: añadida explicación en pantalla sobre actualización automática por *cron*, borrado al desactivar y uso frente a escenarios.
+- **Probador en Vivo y Asistente de Escenarios**: simulador LED fijo (*sticky*) al hacer scroll y botón **Importar del Probador** para copiar texto, icono y color al asistente en un clic.
+- **Cumplimiento normativa Jeedom**: limpieza de etiquetas PHP finales e icono duplicado.
+
 ## Versión 0.9.0 (15/11/2026) - Versión Beta
 
 - **Compatibilidad completa con AWTRIX NG y AWTRIX 3 / Legacy**: detección automática de firmware y matriz, enrutado inteligente de sonidos (`/api/sound` para MP3 y `/api/rtttl` para RTTTL en AWTRIX 3), lectura de pantalla en vivo (`/api/v1/display/screen` y `/api/screen`) y aviso claro para `tts` (exclusivo de AWTRIX NG).

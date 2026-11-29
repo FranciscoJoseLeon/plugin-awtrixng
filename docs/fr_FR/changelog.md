@@ -4,6 +4,15 @@
 >
 > S'il n'y a pas d'information spécifique sur une mise à jour, il s'agit uniquement d'améliorations de documentation, de traductions ou de textes mineurs.
 
+## Version 0.9.1 (29/11/2026) - Version Bêta
+
+- **Barre supérieure réorganisée** : menu déroulant **Outils** pour les actions secondaires, gardant les onglets alignés sur une seule ligne.
+- **Lisibilité thème sombre et clair** : correction des arrière-plans et contrastes dans l'onglet *Équipement, IP et Taille*, matériel détecté, gestion multi-panneaux et textes d'aide.
+- **Onglet *Équipement, IP et Taille* allégé** : sections avancées (*Gestion Multi-Panneaux* et *Testeur de commandes*) repliables par défaut.
+- **Onglet *Informations de ce Panneau (Carrousel)*** : ajout d'une aide à l'écran expliquant la mise à jour automatique via *cron*, la suppression automatique si désactivée et la différence avec les scénarios.
+- **Testeur en Direct et Assistant de Scénarios** : simulateur LED fixe (*sticky*) au défilement et bouton **Importer du Testeur** pour copier texte, icône et couleur en un clic.
+- **Conformité Jeedom** : suppression des balises de fermeture PHP inutiles et de l'icône en double.
+
 ## Version 0.9.0 (15/11/2026) - Version Bêta
 
 - **Compatibilité complète AWTRIX NG et AWTRIX 3 / Legacy** : détection automatique du firmware et de la matrice, routage audio intelligent (`/api/sound` pour MP3 et `/api/rtttl` pour RTTTL sur AWTRIX 3), capture d'écran en direct (`/api/v1/display/screen` et `/api/screen`) et message clair pour `tts` (exclusif AWTRIX NG).
