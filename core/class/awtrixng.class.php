@@ -385,16 +385,20 @@ class awtrixng extends eqLogic {
         $hasAudioTts = intval($this->getConfiguration('has_audio_tts', ($model === '52x16') ? 1 : 0));
 
         $commands = array(
-            // --- Info Commands (Telemetría y Sensores) ---
+            // --- Info Commands: Binarios ---
             array('logicalId' => 'online', 'name' => __('Conexión', __FILE__), 'type' => 'info', 'subType' => 'binary', 'unite' => '', 'isVisible' => 1, 'display' => array('icon' => 'fas fa-wifi')),
+            array('logicalId' => 'power_state', 'name' => __('Pantalla Encendida', __FILE__), 'type' => 'info', 'subType' => 'binary', 'unite' => '', 'isVisible' => 1, 'display' => array('icon' => 'fas fa-power-off')),
+
+            // --- Info Commands: Numéricos ---
             array('logicalId' => 'battery', 'name' => __('Batería', __FILE__), 'type' => 'info', 'subType' => 'numeric', 'unite' => '%', 'isVisible' => ($autoDetected ? $hasBattery : 1), 'display' => array('icon' => 'fas fa-battery-three-quarters')),
             array('logicalId' => 'lux', 'name' => __('Luminosidad', __FILE__), 'type' => 'info', 'subType' => 'numeric', 'unite' => 'lux', 'isVisible' => ($autoDetected ? $hasLux : 1), 'display' => array('icon' => 'fas fa-sun')),
             array('logicalId' => 'temp', 'name' => __('Temperatura', __FILE__), 'type' => 'info', 'subType' => 'numeric', 'unite' => '°C', 'isVisible' => ($autoDetected ? $hasTemp : 1), 'display' => array('icon' => 'fas fa-thermometer-half')),
             array('logicalId' => 'humidity', 'name' => __('Humedad', __FILE__), 'type' => 'info', 'subType' => 'numeric', 'unite' => '%', 'isVisible' => ($autoDetected ? $hasHumidity : 1), 'display' => array('icon' => 'fas fa-tint')),
-            array('logicalId' => 'power_state', 'name' => __('Pantalla Encendida', __FILE__), 'type' => 'info', 'subType' => 'binary', 'unite' => '', 'isVisible' => 1, 'display' => array('icon' => 'fas fa-power-off')),
             array('logicalId' => 'brightness_state', 'name' => __('Nivel de Brillo', __FILE__), 'type' => 'info', 'subType' => 'numeric', 'unite' => '%', 'isVisible' => 1, 'display' => array('icon' => 'fas fa-adjust')),
-            array('logicalId' => 'current_app', 'name' => __('App en Pantalla', __FILE__), 'type' => 'info', 'subType' => 'string', 'unite' => '', 'isVisible' => 1, 'display' => array('icon' => 'fas fa-desktop')),
             array('logicalId' => 'wifi_signal', 'name' => __('Señal WiFi', __FILE__), 'type' => 'info', 'subType' => 'numeric', 'unite' => 'dBm', 'isVisible' => 1, 'display' => array('icon' => 'fas fa-signal')),
+
+            // --- Info Commands: Texto ---
+            array('logicalId' => 'current_app', 'name' => __('App en Pantalla', __FILE__), 'type' => 'info', 'subType' => 'string', 'unite' => '', 'isVisible' => 1, 'display' => array('icon' => 'fas fa-desktop')),
             array('logicalId' => 'uptime_str', 'name' => __('Tiempo Activo', __FILE__), 'type' => 'info', 'subType' => 'string', 'unite' => '', 'isVisible' => 1),
 
             // --- Action Commands (Control de Pantalla) ---

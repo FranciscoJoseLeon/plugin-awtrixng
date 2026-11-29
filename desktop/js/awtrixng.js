@@ -2395,47 +2395,65 @@ function addCmdToTable(_cmd) {
     }
 
     var tr = '<tr class="cmd" data-cmd_id="' + init(_cmd.id) + '">';
-    tr += '<td style="width: 70px;">';
+    tr += '<td style="width: 65px;">';
     tr += '<span class="cmdAttr" data-l1key="id"></span>';
     tr += '</td>';
-    
-    tr += '<td style="width: 280px;">';
+
+    tr += '<td>';
+    tr += '<div class="input-group">';
     tr += '<input class="cmdAttr form-control input-sm" data-l1key="name" placeholder="{{Nombre}}">';
-    tr += '<div style="margin-top: 4px;">';
-    tr += '<span class="badge badge-info">' + init(_cmd.logicalId) + '</span> ';
-    if (init(_cmd.unite)) {
-        tr += '<span class="badge badge-default">' + init(_cmd.unite) + '</span>';
-    }
+    tr += '<span class="input-group-btn"><a class="cmdAction btn btn-default btn-sm" data-l1key="chooseIcon" title="{{Elegir icono}}"><i class="fas fa-icons"></i></a></span>';
     tr += '</div>';
     tr += '</td>';
-    
-    tr += '<td style="width: 220px;">';
+
+    tr += '<td style="width: 170px;">';
     tr += '<span class="type" type="' + init(_cmd.type) + '">' + jeedom.cmd.availableType() + '</span>';
     tr += '<span class="subType" subType="' + init(_cmd.subType) + '"></span>';
     tr += '</td>';
-    
+
+    tr += '<td>';
+    if (_cmd.type == 'info') {
+        tr += '<span class="cmdAttr" data-l1key="htmlstate"></span>';
+    } else {
+        tr += '<select class="cmdAttr form-control input-sm" data-l1key="value" style="display : none;" title="{{Comando info asociado}}"></select>';
+    }
+    tr += '</td>';
+
     tr += '<td>';
     tr += '<label class="checkbox-inline"><input type="checkbox" class="cmdAttr" data-l1key="isVisible" checked/>{{Mostrar}}</label> ';
     if (_cmd.subType == 'numeric' || _cmd.subType == 'binary') {
         tr += '<label class="checkbox-inline"><input type="checkbox" class="cmdAttr" data-l1key="isHistorized"/>{{Historizar}}</label> ';
     }
+    if (_cmd.subType == 'binary') {
+        tr += '<label class="checkbox-inline"><input type="checkbox" class="cmdAttr" data-l1key="configuration" data-l2key="invertBinary"/>{{Invertir}}</label> ';
+    }
     tr += '</td>';
-    
+
     tr += '<td style="width: 150px;">';
     if (is_numeric(_cmd.id)) {
         tr += '<a class="btn btn-default btn-xs cmdAction" data-action="configure"><i class="fas fa-cogs"></i></a> ';
-        tr += '<a class="btn btn-default btn-xs cmdAction" data-action="test"><i class="fas fa-rss"></i> {{Probar}}</a>';
+        if (_cmd.type == 'action') {
+            tr += '<a class="btn btn-success btn-xs cmdAction" data-action="test"><i class="fas fa-rss"></i> {{Probar}}</a> ';
+        }
     }
+    tr += '<a class="btn btn-danger btn-xs cmdAction" data-action="remove" title="{{Eliminar}}"><i class="fas fa-minus-circle"></i></a>';
     tr += '</td>';
     tr += '</tr>';
 
     $('#table_cmd tbody').append(tr);
     var $tr = $('#table_cmd tbody tr:last');
-    $tr.setValues(_cmd, '.cmdAttr');
-    if (isset(_cmd.type)) {
-        $tr.find('.cmdAttr[data-l1key=type]').val(init(_cmd.type));
-    }
-    jeedom.cmd.changeType($tr, init(_cmd.subType));
+    jeedom.eqLogic.buildSelectCmd({
+        id: $('.eqLogicAttr[data-l1key=id]').value(),
+        filter: {type: 'info'},
+        error: function(error) {
+            $('#div_alert').showAlert({message: error.message, level: 'danger'});
+        },
+        success: function(result) {
+            $tr.find('.cmdAttr[data-l1key=value]').append(result);
+            $tr.setValues(_cmd, '.cmdAttr');
+            jeedom.cmd.changeType($tr, init(_cmd.subType));
+        }
+    });
 }
 
 // Ensure matrix simulation and installed icons load when entering Quick Test tab

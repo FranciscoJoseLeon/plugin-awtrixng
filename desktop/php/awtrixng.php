@@ -1065,14 +1065,18 @@ foreach ($eqLogics as $eqLogicItem) {
             <!-- Tab 3: Commands List -->
             <div role="tabpanel" class="tab-pane" id="commandtab">
                 <br/>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> {{Los comandos se crean automáticamente según las capacidades y sensores detectados en tu pantalla Awtrix NG.}}
+                </div>
                 <table id="table_cmd" class="table table-bordered table-condensed">
                     <thead>
                         <tr>
-                            <th>{{Id}}</th>
-                            <th>{{Nombre}}</th>
-                            <th>{{Tipo}}</th>
-                            <th>{{Opciones}}</th>
-                            <th>{{Acciones}}</th>
+                            <th style="width: 65px;">{{ID}}</th>
+                            <th style="min-width: 220px;">{{Nombre}}</th>
+                            <th style="width: 170px;">{{Tipo}}</th>
+                            <th style="min-width: 150px;">{{Estado}}</th>
+                            <th style="min-width: 220px;">{{Opciones}}</th>
+                            <th style="width: 150px;">{{Acciones}}</th>
                         </tr>
                     </thead>
                     <tbody>
