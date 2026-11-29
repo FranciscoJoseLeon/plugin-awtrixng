@@ -23,6 +23,10 @@ try {
     ajax::init();
 
     $action = init('action');
+    $rawIpParam = trim(init('ip', ''));
+    if ($rawIpParam !== '') {
+        awtrixng::validateHostAndPort($rawIpParam, intval(init('port', 80)));
+    }
 
     if ($action == 'testConnection') {
         $ip = trim(init('ip'));

@@ -1,7 +1,13 @@
 .DS_Store
 Thumbs.db
 *.log
+*.pyc
+__pycache__/
 .idea/
 .vscode/
+data/
+tools/.api_state.json
+tools/last_api_report.md
+tools/last_api_summary.txt
 INTRO.md
 PRESENTATION_COMMUNITY*.md

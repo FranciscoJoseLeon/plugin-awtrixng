@@ -1537,12 +1537,39 @@ class awtrixng extends eqLogic {
     }
 
     /**
+     * Valida que una IP o hostname y puerto tengan formato seguro para peticiones HTTP locales.
+     */
+    public static function validateHostAndPort($ip, $port = 80) {
+        $ip = trim((string)$ip);
+        if ($ip === '') {
+            return;
+        }
+        $isValidIp = filter_var($ip, FILTER_VALIDATE_IP) !== false;
+        $isValidHost = preg_match('/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/', $ip) === 1;
+        if (!$isValidIp && !$isValidHost) {
+            throw new Exception(__('Dirección IP o hostname no válido', __FILE__));
+        }
+        $port = intval($port);
+        if ($port < 1 || $port > 65535) {
+            throw new Exception(__('Puerto HTTP no válido (1-65535)', __FILE__));
+        }
+    }
+
+    /**
      * Directorio donde se almacenan las copias de seguridad locales en el servidor Jeedom
      */
     public static function getBackupDir() {
-        $dir = dirname(__FILE__) . '/../../data/backups';
+        $dataDir = dirname(__FILE__) . '/../../data';
+        $dir = $dataDir . '/backups';
         if (!is_dir($dir)) {
             @mkdir($dir, 0775, true);
+        }
+        $htaccessContent = "<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n</IfModule>\n";
+        foreach (array($dataDir, $dir) as $protectedDir) {
+            $htFile = $protectedDir . '/.htaccess';
+            if (is_dir($protectedDir) && !file_exists($htFile)) {
+                @file_put_contents($htFile, $htaccessContent);
+            }
         }
         return $dir;
     }
@@ -1570,7 +1597,6 @@ class awtrixng extends eqLogic {
                 'matrix_height' => intval($this->getConfiguration('matrix_height', 8)),
                 'ip' => $this->getConfiguration('ip', ''),
                 'port' => intval($this->getConfiguration('port', 80)),
-                'auth_password' => $this->getConfiguration('auth_password', ''),
                 'default_color' => $this->getConfiguration('default_color', '#FFFFFF'),
                 'default_icon' => $this->getConfiguration('default_icon', '2284'),
                 'auto_refresh' => intval($this->getConfiguration('auto_refresh', 1)),
