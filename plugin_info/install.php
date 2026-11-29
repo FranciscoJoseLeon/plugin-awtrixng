@@ -32,4 +32,3 @@ function awtrixng_update() {
 function awtrixng_remove() {
     log::add('awtrixng', 'info', 'Desinstalación de plugin Awtrix NG completada.');
 }
-?>
