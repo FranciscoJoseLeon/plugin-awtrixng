@@ -11,7 +11,7 @@
   "category": "devicecommunication",
   "author": "FranciscoJoseLeon",
   "licence": "AGPL",
-  "require": "4.2",
+  "require": "4.4",
   "hasDependency": false,
   "hasOwnDeamon": false,
   "maxDependancyInstallTime": 0,

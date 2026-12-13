@@ -16,6 +16,8 @@ require_once dirname(__FILE__) . '/../../../../core/php/core.inc.php';
 
 class awtrixng extends eqLogic {
 
+    public $_skipAutoDetectOnSave = false;
+
     public static function cron() {
         foreach (self::byType('awtrixng', true) as $eqLogic) {
             $auto_refresh = $eqLogic->getConfiguration('auto_refresh', 1);
@@ -597,7 +599,9 @@ class awtrixng extends eqLogic {
             }
             $errDetail = $curlError ?: $response;
             $errMsg = $this->getLogPrefix() . "Error al comunicar con Awtrix en {$url} (HTTP {$httpCode}): {$errDetail}";
-            log::add('awtrixng', 'error', $errMsg);
+            $silenceOffline = intval(config::byKey('silence_offline_errors', 'awtrixng', 1)) === 1;
+            $logLevel = ($response === false && $silenceOffline) ? 'warning' : 'error';
+            log::add('awtrixng', $logLevel, $errMsg);
             throw new Exception($errMsg, $httpCode);
         }
 
@@ -2555,4 +2559,3 @@ class awtrixngCmd extends cmd {
         }
     }
 }
-?>

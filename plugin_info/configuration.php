@@ -59,7 +59,7 @@ if (!isConnect('admin')) {
             <label class="col-sm-3 control-label">{{Copias de Seguridad y Logs}}</label>
             <div class="col-sm-8" style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <a class="btn btn-sm btn-primary" id="bt_cfg_backupAll"><i class="fas fa-download"></i> {{Descargar Copia de Seguridad (Todos los Paneles)}}</a>
-                <a class="btn btn-sm btn-default" onclick="$('#md_modal').dialog({title: '{{Logs Awtrix NG}}'}).load('index.php?v=d&modal=log.display&log=awtrixng').dialog('open');"><i class="far fa-file-alt"></i> {{Ver Registro de Logs (awtrixng)}}</a>
+                <a class="btn btn-sm btn-default" onclick="jeeDialog.dialog({title: '{{Logs Awtrix NG}}', contentUrl: 'index.php?v=d&modal=log.display&log=awtrixng'});"><i class="far fa-file-alt"></i> {{Ver Registro de Logs (awtrixng)}}</a>
             </div>
         </div>
     </fieldset>
@@ -96,7 +96,7 @@ $('#bt_cfg_backupAll').on('click', function() {
         dataType: 'json',
         success: function(data) {
             if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                jeeDialog.toast({message: data.result, level: 'danger'});
                 return;
             }
             var bundle = data.result;
@@ -110,7 +110,7 @@ $('#bt_cfg_backupAll').on('click', function() {
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            $('#div_alert').showAlert({message: '{{Copia de seguridad guardada en el servidor y descargada correctamente: }} ' + filename, level: 'success'});
+            jeeDialog.toast({message: '{{Copia de seguridad guardada en el servidor y descargada correctamente: }} ' + filename, level: 'success'});
         }
     });
 });
@@ -130,7 +130,7 @@ function awtrixRunMaintenanceAction($btn, action, okPrefix) {
         success: function(data) {
             $btn.prop('disabled', false).html(oldHtml);
             if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                jeeDialog.toast({message: data.result, level: 'danger'});
                 return;
             }
             var res = data.result || {};
@@ -138,9 +138,9 @@ function awtrixRunMaintenanceAction($btn, action, okPrefix) {
             var msg = okPrefix + ' (' + count + ')';
             if (res.errors && res.errors.length > 0) {
                 msg += ' — {{Errores}}: ' + res.errors.join(' | ');
-                $('#div_alert').showAlert({message: msg, level: 'warning'});
+                jeeDialog.toast({message: msg, level: 'warning'});
             } else {
-                $('#div_alert').showAlert({message: msg, level: 'success'});
+                jeeDialog.toast({message: msg, level: 'success'});
             }
         }
     });

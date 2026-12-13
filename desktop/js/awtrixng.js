@@ -849,7 +849,7 @@ $(document).on('click', '#bt_test_snippet_on_screen', function() {
         var eqId = $('.eqLogicAttr[data-l1key=id]').val() || 0;
 
         if (!ip) {
-            $('#div_alert').showAlert({message: '{{Debes introducir primero la IP de este panel Awtrix}}', level: 'danger', emptyBefore: true});
+            jeeDialog.toast({message: '{{Debes introducir primero la IP de este panel Awtrix}}', level: 'danger'});
             return;
         }
 
@@ -875,14 +875,14 @@ $(document).on('click', '#bt_test_snippet_on_screen', function() {
             success: function(data) {
                 $btn.find('i').removeClass('fa-spinner fa-spin').addClass('fa-play');
                 if (data.state === 'ok') {
-                    $('#div_alert').showAlert({message: '{{¡App enviada al reloj correctamente!}} (' + appName + ')', level: 'success', emptyBefore: true});
+                    jeeDialog.toast({message: '{{¡App enviada al reloj correctamente!}} (' + appName + ')', level: 'success'});
                 } else {
-                    $('#div_alert').showAlert({message: data.result || '{{Error al enviar app}}', level: 'danger', emptyBefore: true});
+                    jeeDialog.toast({message: data.result || '{{Error al enviar app}}', level: 'danger'});
                 }
             },
             error: function() {
                 $btn.find('i').removeClass('fa-spinner fa-spin').addClass('fa-play');
-                $('#div_alert').showAlert({message: '{{Error de conexión con el reloj}}', level: 'danger', emptyBefore: true});
+                jeeDialog.toast({message: '{{Error de conexión con el reloj}}', level: 'danger'});
             }
         });
     } else {
@@ -1029,7 +1029,7 @@ function loadPresetNotificationCmds() {
 $(document).on('click', '#bt_saveAsPresetCmd', function() {
     var eqId = getAwtrixCurrentEqLogicId();
     if (!eqId) {
-        $('#div_alert').showAlert({message: '{{Debes guardar primero el panel antes de crear comandos}}', level: 'danger', emptyBefore: true});
+        jeeDialog.toast({message: '{{Debes guardar primero el panel antes de crear comandos}}', level: 'danger'});
         return;
     }
     var text = $('#test_msg_text').val();
@@ -1040,7 +1040,7 @@ $(document).on('click', '#bt_saveAsPresetCmd', function() {
     var durVal = (durMode === 'hold') ? 0 : (parseInt(durMode, 10) || 12);
 
     if (!text && !icon) {
-        $('#div_alert').showAlert({message: '{{Escribe un mensaje o elige un icono antes de guardar}}', level: 'danger', emptyBefore: true});
+        jeeDialog.toast({message: '{{Escribe un mensaje o elige un icono antes de guardar}}', level: 'danger'});
         return;
     }
 
@@ -1072,10 +1072,10 @@ $(document).on('click', '#bt_saveAsPresetCmd', function() {
                 global: false,
                 success: function(data) {
                     if (data.state !== 'ok') {
-                        $('#div_alert').showAlert({message: data.result, level: 'danger', emptyBefore: true});
+                        jeeDialog.toast({message: data.result, level: 'danger'});
                         return;
                     }
-                    $('#div_alert').showAlert({message: '{{¡Comando de notificación guardado con éxito!}} (' + data.result.human + ')', level: 'success', emptyBefore: true});
+                    jeeDialog.toast({message: '{{¡Comando de notificación guardado con éxito!}} (' + data.result.human + ')', level: 'success'});
                     loadPresetNotificationCmds();
                 }
             });
@@ -1087,7 +1087,7 @@ $(document).on('click', '.bt_copyPresetHuman', function() {
     var human = $(this).attr('data-human');
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(human).then(function() {
-            $('#div_alert').showAlert({message: '{{¡Tag Jeedom copiado al portapapeles!}} (' + human + ')', level: 'success', emptyBefore: true});
+            jeeDialog.toast({message: '{{¡Tag Jeedom copiado al portapapeles!}} (' + human + ')', level: 'success'});
         });
     }
 });
@@ -1095,7 +1095,7 @@ $(document).on('click', '.bt_copyPresetHuman', function() {
 $(document).on('click', '.bt_execPresetCmd', function() {
     var cmdId = $(this).attr('data-cmd_id');
     jeedom.cmd.execute({ id: cmdId });
-    $('#div_alert').showAlert({message: '{{Comando enviado a la pantalla}}', level: 'success', emptyBefore: true});
+    jeeDialog.toast({message: '{{Comando enviado a la pantalla}}', level: 'success'});
 });
 
 $(document).on('click', '.bt_deletePresetCmd', function() {
@@ -1432,7 +1432,7 @@ $('#bt_openPanelWebserver, #bt_openPanelWebserverTop').on('click', function() {
     var port = parseInt($('#input_device_port').val(), 10) || 80;
 
     if (!ip) {
-        $('#div_alert').showAlert({message: '{{Debes introducir primero la dirección IP o hostname de la pantalla}}', level: 'warning'});
+        jeeDialog.toast({message: '{{Debes introducir primero la dirección IP o hostname de la pantalla}}', level: 'warning'});
         return;
     }
 
@@ -1448,7 +1448,7 @@ $('#bt_testAwtrix').on('click', function() {
     var eqId = $('.eqLogicAttr[data-l1key=id]').val() || 0;
 
     if (!ip) {
-        $('#div_alert').showAlert({message: '{{Debes introducir primero la IP o hostname de tu panel Awtrix}}', level: 'danger'});
+        jeeDialog.toast({message: '{{Debes introducir primero la IP o hostname de tu panel Awtrix}}', level: 'danger'});
         return;
     }
 
@@ -1468,7 +1468,7 @@ $('#bt_testAwtrix').on('click', function() {
         },
         success: function(data) {
             if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                jeeDialog.toast({message: data.result, level: 'danger'});
                 return;
             }
             var det = data.result.detected || null;
@@ -1494,9 +1494,9 @@ $('#bt_testAwtrix').on('click', function() {
                 var msg = '{{¡Comunicación establecida y hardware auto-detectado!}} ';
                 msg += '{{Matriz}}: ' + det.matrix_width + '×' + det.matrix_height + ' (' + det.size_label + ')';
                 if (det.firmware) msg += ' | {{Firmware}}: ' + det.firmware;
-                $('#div_alert').showAlert({message: msg, level: 'success'});
+                jeeDialog.toast({message: msg, level: 'success'});
             } else {
-                $('#div_alert').showAlert({message: '{{¡Conexión establecida con éxito con Awtrix NG!}}', level: 'success'});
+                jeeDialog.toast({message: '{{¡Conexión establecida con éxito con Awtrix NG!}}', level: 'success'});
             }
         }
     });
@@ -1516,7 +1516,7 @@ $('#bt_sendQuickNotification').on('click', function() {
     var priority = $('#test_msg_priority').val() || 'normal';
 
     if (!ip) {
-        $('#div_alert').showAlert({message: '{{Debes introducir primero la IP de este panel Awtrix}}', level: 'danger', emptyBefore: true});
+        jeeDialog.toast({message: '{{Debes introducir primero la IP de este panel Awtrix}}', level: 'danger'});
         return;
     }
 
@@ -1542,11 +1542,11 @@ $('#bt_sendQuickNotification').on('click', function() {
         },
         success: function(data) {
             if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger', emptyBefore: true});
+                jeeDialog.toast({message: data.result, level: 'danger'});
                 return;
             }
             var infoMode = isHold ? ' [{{Fija / Permanente}}]' : ' [' + durVal + 's]';
-            $('#div_alert').showAlert({message: '{{¡Notificación enviada correctamente al panel Awtrix!}} (' + ip + ')' + infoMode, level: 'success', emptyBefore: true});
+            jeeDialog.toast({message: '{{¡Notificación enviada correctamente al panel Awtrix!}} (' + ip + ')' + infoMode, level: 'success'});
             var cfgW = parseInt($('#input_matrix_width').val(), 10) || 32;
             var cfgH = parseInt($('#input_matrix_height').val(), 10) || 8;
             if (cfgW === 32 && cfgH === 8) {
@@ -1588,10 +1588,10 @@ $('#bt_dismissNotification').on('click', function() {
         },
         success: function(data) {
             if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger', emptyBefore: true});
+                jeeDialog.toast({message: data.result, level: 'danger'});
                 return;
             }
-            $('#div_alert').showAlert({message: '{{¡Notificación descartada/borrada correctamente de la pantalla!}}', level: 'success', emptyBefore: true});
+            jeeDialog.toast({message: '{{¡Notificación descartada/borrada correctamente de la pantalla!}}', level: 'success'});
             if (awtrixSimState.revertToEditTimeout) clearTimeout(awtrixSimState.revertToEditTimeout);
             setSimulatorMode('edit');
         }
@@ -1624,11 +1624,11 @@ $('#bt_sendBroadcastNotification').on('click', function() {
         },
         success: function(data) {
             if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger', emptyBefore: true});
+                jeeDialog.toast({message: data.result, level: 'danger'});
                 return;
             }
             var res = data.result || {};
-            $('#div_alert').showAlert({message: '{{¡Notificación enviada simultáneamente a los paneles Awtrix!}} (' + (res.sent || 0) + ')', level: 'success', emptyBefore: true});
+            jeeDialog.toast({message: '{{¡Notificación enviada simultáneamente a los paneles Awtrix!}} (' + (res.sent || 0) + ')', level: 'success'});
         }
     });
 });
@@ -1766,11 +1766,11 @@ $(document).on('change.awtrixng', '.appAttr_enable', function() {
             },
             success: function(data) {
                 if (data.state != 'ok') {
-                    $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                    jeeDialog.toast({message: data.result, level: 'danger'});
                     return;
                 }
                 if (!isChecked) {
-                    $('#div_alert').showAlert({message: '{{App desactivada y eliminada del carrusel.}}', level: 'info'});
+                    jeeDialog.toast({message: '{{App desactivada y eliminada del carrusel.}}', level: 'info'});
                 }
             }
         });
@@ -1799,7 +1799,7 @@ $(document).on('click.awtrixng', '.bt_removePanelApp', function() {
             },
             dataType: 'json',
             success: function() {
-                $('#div_alert').showAlert({message: '{{App desactivada y eliminada del carrusel.}}', level: 'info'});
+                jeeDialog.toast({message: '{{App desactivada y eliminada del carrusel.}}', level: 'info'});
             }
         });
     }
@@ -1832,7 +1832,7 @@ $(document).on('click.awtrixng', '.bt_selectAppJeedomCmd', function() {
 $('#bt_syncPanelAppsNow').on('click', function() {
     var eqId = getAwtrixCurrentEqLogicId();
     if (!eqId) {
-        $('#div_alert').showAlert({message: '{{Guarda primero el equipo antes de sincronizar}}', level: 'warning'});
+        jeeDialog.toast({message: '{{Guarda primero el equipo antes de sincronizar}}', level: 'warning'});
         return;
     }
     var apps = collectPanelAppsFromTable();
@@ -1850,11 +1850,11 @@ $('#bt_syncPanelAppsNow').on('click', function() {
         },
         success: function(data) {
             if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                jeeDialog.toast({message: data.result, level: 'danger'});
                 return;
             }
             var count = (data.result && data.result.synced_count) ? data.result.synced_count : 0;
-            $('#div_alert').showAlert({message: '{{¡Información actualizada en este panel Awtrix!}} (' + count + ')', level: 'success'});
+            jeeDialog.toast({message: '{{¡Información actualizada en este panel Awtrix!}} (' + count + ')', level: 'success'});
         }
     });
 });
@@ -1874,7 +1874,7 @@ function openCopyPanelModal(direction) {
         },
         success: function(data) {
             if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                jeeDialog.toast({message: data.result, level: 'danger'});
                 return;
             }
             var panels = data.result || [];
@@ -1886,7 +1886,7 @@ function openCopyPanelModal(direction) {
             }
 
             if (otherPanels.length === 0) {
-                $('#div_alert').showAlert({
+                jeeDialog.toast({
                     message: '{{Solo tienes un panel creado actualmente. Añade otro panel Awtrix (con su propia dirección IP y tamaño) para poder copiar configuraciones entre ellos.}}',
                     level: 'warning'
                 });
@@ -1971,12 +1971,12 @@ function openCopyPanelModal(direction) {
                                 },
                                 success: function(res) {
                                     if (res.state != 'ok') {
-                                        $('#div_alert').showAlert({message: res.result, level: 'danger'});
+                                        jeeDialog.toast({message: res.result, level: 'danger'});
                                         return;
                                     }
                                     var info = res.result || {};
                                     var names = (info.copied_panels || []).join(', ');
-                                    $('#div_alert').showAlert({
+                                    jeeDialog.toast({
                                         message: '{{¡Configuración copiada con éxito a: }} ' + names + ' {{(conservando cada panel su propia IP)!}}',
                                         level: 'success'
                                     });
@@ -2004,12 +2004,10 @@ $('#bt_copyFromOtherPanel').on('click', function() {
 
 // --- Logs Viewer Modal ---
 $('#bt_openPluginLogs, #bt_openPluginLogsDetail').on('click', function() {
-    if ($('#md_modal').length) {
-        $('#md_modal').dialog({title: '{{Registros (Logs) del Plugin Awtrix NG}}'});
-        $('#md_modal').load('index.php?v=d&modal=log.display&log=awtrixng').dialog('open');
-    } else {
-        window.open('index.php?v=d&p=log&logfile=awtrixng', '_blank');
-    }
+    jeeDialog.dialog({
+        title: '{{Registros (Logs) del Plugin Awtrix NG}}',
+        contentUrl: 'index.php?v=d&modal=log.display&log=awtrixng'
+    });
 });
 
 // --- Helper to download JSON bundle in the browser ---
@@ -2145,12 +2143,12 @@ function openBackupRestoreModal(defaultScope) {
                             dataType: 'json',
                             success: function(res) {
                                 if (res.state !== 'ok') {
-                                    $('#div_alert').showAlert({message: res.result, level: 'danger'});
+                                    jeeDialog.toast({message: res.result, level: 'danger'});
                                     return;
                                 }
                                 var bundle = res.result;
                                 triggerJsonDownload(bundle, bundle.saved_filename);
-                                $('#div_alert').showAlert({
+                                jeeDialog.toast({
                                     message: '{{¡Copia de seguridad creada en el servidor y descargada con éxito!}} (' + bundle.saved_filename + ')',
                                     level: 'success'
                                 });
@@ -2163,7 +2161,7 @@ function openBackupRestoreModal(defaultScope) {
                     dialog.on('click', '#bt_doRestoreFromFile', function() {
                         var fileInput = document.getElementById('input_restore_file');
                         if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
-                            $('#div_alert').showAlert({message: '{{Selecciona primero un archivo .json de copia de seguridad}}', level: 'warning'});
+                            jeeDialog.toast({message: '{{Selecciona primero un archivo .json de copia de seguridad}}', level: 'warning'});
                             return;
                         }
                         var reader = new FileReader();
@@ -2183,12 +2181,12 @@ function openBackupRestoreModal(defaultScope) {
                                 dataType: 'json',
                                 success: function(res) {
                                     if (res.state !== 'ok') {
-                                        $('#div_alert').showAlert({message: res.result, level: 'danger'});
+                                        jeeDialog.toast({message: res.result, level: 'danger'});
                                         return;
                                     }
                                     var info = res.result || {};
                                     bootbox.hideAll();
-                                    $('#div_alert').showAlert({
+                                    jeeDialog.toast({
                                         message: '{{¡Copia de seguridad restaurada correctamente en: }} ' + (info.restored_panels || []).join(', ') + '!',
                                         level: 'success'
                                     });
@@ -2216,12 +2214,12 @@ function openBackupRestoreModal(defaultScope) {
                             dataType: 'json',
                             success: function(res) {
                                 if (res.state !== 'ok') {
-                                    $('#div_alert').showAlert({message: res.result, level: 'danger'});
+                                    jeeDialog.toast({message: res.result, level: 'danger'});
                                     return;
                                 }
                                 var info = res.result || {};
                                 bootbox.hideAll();
-                                $('#div_alert').showAlert({
+                                jeeDialog.toast({
                                     message: '{{¡Copia de seguridad restaurada correctamente en: }} ' + (info.restored_panels || []).join(', ') + '!',
                                     level: 'success'
                                 });
@@ -2446,11 +2444,11 @@ function addCmdToTable(_cmd) {
         id: $('.eqLogicAttr[data-l1key=id]').value(),
         filter: {type: 'info'},
         error: function(error) {
-            $('#div_alert').showAlert({message: error.message, level: 'danger'});
+            jeeDialog.toast({message: error.message, level: 'danger'});
         },
         success: function(result) {
             $tr.find('.cmdAttr[data-l1key=value]').append(result);
-            $tr.setValues(_cmd, '.cmdAttr');
+            $tr[0].setJeeValues(_cmd, '.cmdAttr');
             jeedom.cmd.changeType($tr, init(_cmd.subType));
         }
     });
@@ -2685,9 +2683,9 @@ $(document).on('click', '.bt_playSoundClock', function() {
         success: function(data) {
             btn.html(oldHtml).prop('disabled', false);
             if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                jeeDialog.toast({message: data.result, level: 'danger'});
             } else {
-                $('#div_alert').showAlert({message: 'Sonido enviado al reloj correctamente', level: 'success'});
+                jeeDialog.toast({message: 'Sonido enviado al reloj correctamente', level: 'success'});
             }
         }
     });
@@ -2706,7 +2704,7 @@ $(document).on('click', '.bt_copySoundTag', function() {
     
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(tag).then(function() {
-            $('#div_alert').showAlert({message: '¡Copiado al portapapeles! Listo para pegar en tu escenario: ' + tag, level: 'success'});
+            jeeDialog.toast({message: '¡Copiado al portapapeles! Listo para pegar en tu escenario: ' + tag, level: 'success'});
         });
     } else {
         var tempInput = $('<input>');
@@ -2714,7 +2712,7 @@ $(document).on('click', '.bt_copySoundTag', function() {
         tempInput.val(tag).select();
         document.execCommand('copy');
         tempInput.remove();
-        $('#div_alert').showAlert({message: '¡Copiado al portapapeles! Listo para pegar en tu escenario: ' + tag, level: 'success'});
+        jeeDialog.toast({message: '¡Copiado al portapapeles! Listo para pegar en tu escenario: ' + tag, level: 'success'});
     }
 });
 
@@ -2743,12 +2741,12 @@ $('#form_add_custom_rtttl').on('submit', function(e) {
         },
         success: function(data) {
             if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                jeeDialog.toast({message: data.result, level: 'danger'});
             } else {
                 $('#input_rtttl_name').val('');
                 $('#input_rtttl_code').val('');
                 renderCustomRtttlTable(data.result);
-                $('#div_alert').showAlert({message: 'Melodía RTTTL guardada con éxito', level: 'success'});
+                jeeDialog.toast({message: 'Melodía RTTTL guardada con éxito', level: 'success'});
             }
         }
     });
@@ -2776,10 +2774,10 @@ $(document).on('click', '.bt_deleteCustomRtttl', function() {
             },
             success: function(data) {
                 if (data.state != 'ok') {
-                    $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                    jeeDialog.toast({message: data.result, level: 'danger'});
                 } else {
                     renderCustomRtttlTable(data.result);
-                    $('#div_alert').showAlert({message: 'Melodía eliminada', level: 'success'});
+                    jeeDialog.toast({message: 'Melodía eliminada', level: 'success'});
                 }
             }
         });
@@ -2821,9 +2819,9 @@ $('#input_upload_mp3_file').on('change', function() {
         success: function(data) {
             $('#label_selected_mp3_name').text('');
             if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                jeeDialog.toast({message: data.result, level: 'danger'});
             } else {
-                $('#div_alert').showAlert({message: 'Archivo MP3 subido correctamente a tu pantalla Awtrix NG', level: 'success'});
+                jeeDialog.toast({message: 'Archivo MP3 subido correctamente a tu pantalla Awtrix NG', level: 'success'});
                 loadSoundLibrary();
             }
         }
@@ -2855,9 +2853,9 @@ $(document).on('click', '.bt_deleteDeviceAudioFile', function() {
             },
             success: function(data) {
                 if (data.state != 'ok') {
-                    $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                    jeeDialog.toast({message: data.result, level: 'danger'});
                 } else {
-                    $('#div_alert').showAlert({message: 'Archivo eliminado de la pantalla', level: 'success'});
+                    jeeDialog.toast({message: 'Archivo eliminado de la pantalla', level: 'success'});
                     loadSoundLibrary();
                 }
             }
@@ -2898,9 +2896,9 @@ $('#bt_installAllMP3sToClock').on('click', function() {
             success: function(data) {
                 btn.html(oldHtml).prop('disabled', false);
                 if (data.state != 'ok') {
-                    $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                    jeeDialog.toast({message: data.result, level: 'danger'});
                 } else {
-                    $('#div_alert').showAlert({message: '¡Instalación completada! ' + data.result.uploaded + ' archivos MP3 copiados al reloj.', level: 'success'});
+                    jeeDialog.toast({message: '¡Instalación completada! ' + data.result.uploaded + ' archivos MP3 copiados al reloj.', level: 'success'});
                     loadSoundLibrary();
                 }
             }
@@ -3396,10 +3394,10 @@ $(document).off('click.awtrixTester', '#btn_awtrix_cmd_tester_run').on('click.aw
         id: cmdId,
         value: execValue,
         error: function(error) {
-            $('#div_alert').showAlert({message: error.message || error, level: 'danger'});
+            jeeDialog.toast({message: error.message || error, level: 'danger'});
         },
         success: function() {
-            $('#div_alert').showAlert({message: '{{Comando ejecutado correctamente}}', level: 'success'});
+            jeeDialog.toast({message: '{{Comando ejecutado correctamente}}', level: 'success'});
             setTimeout(awtrixPollTesterLiveScreen, 450);
         }
     });

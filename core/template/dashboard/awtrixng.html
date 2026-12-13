@@ -392,20 +392,24 @@
                 }
             });
 
-            // Listener de eventos en tiempo real de Jeedom (actualiza la app y estados sin recargar)
-            $('body').off('jeedom::cmd::update.awtrix#id#').on('jeedom::cmd::update.awtrix#id#', function(_event, _options) {
-                if (_options.cmd_id == '#current_app_cmd_id#') {
+            // Listener de eventos en tiempo real de Jeedom 4.4+ (actualiza la app y estados sin recargar)
+            if ('#current_app_cmd_id#' !== '') {
+                jeedom.cmd.addUpdateFunction('#current_app_cmd_id#', function(_options) {
                     var appName = _options.display_value || _options.value || '';
                     $widget.find('.awtrix-current-app').text(appName || '{{Reloj / Carrusel}}');
-                }
-                if (_options.cmd_id == '#brightness_state_cmd_id#') {
+                });
+            }
+            if ('#brightness_state_cmd_id#' !== '') {
+                jeedom.cmd.addUpdateFunction('#brightness_state_cmd_id#', function(_options) {
                     var bVal = parseInt(_options.display_value || _options.value, 10);
                     if (!isNaN(bVal)) {
                         $widget.find('.awtrix-brightness-slider').val(bVal);
                         $widget.find('.awtrix-slider-val').text(bVal + '%');
                     }
-                }
-                if (_options.cmd_id == '#power_state_cmd_id#') {
+                });
+            }
+            if ('#power_state_cmd_id#' !== '') {
+                jeedom.cmd.addUpdateFunction('#power_state_cmd_id#', function(_options) {
                     var pVal = parseInt(_options.display_value || _options.value, 10);
                     var $pBtn = $widget.find('[data-cmd_id="#toggle_power_id#"]');
                     if (pVal === 1) {
@@ -413,8 +417,8 @@
                     } else {
                         $pBtn.removeClass('awtrix-power-on').addClass('awtrix-power-off');
                     }
-                }
-            });
+                });
+            }
 
             $widget.find('.awtrix-brightness-slider').off('change').on('change', function() {
                 var cmdId = $(this).attr('data-cmd_id');

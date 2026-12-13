@@ -14,10 +14,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Restore watcher state cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: tools/.api_state.json
           key: awtrix-api-state-${{ github.run_id }}
@@ -25,7 +25,7 @@ jobs:
             awtrix-api-state-
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
@@ -41,7 +41,7 @@ jobs:
 
       - name: Upload private report artifact
         if: steps.checker.outputs.changes_detected == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: awtrix-api-report
           path: tools/last_api_report.md
