@@ -4,6 +4,13 @@
 >
 > S'il n'y a pas d'information spécifique sur une mise à jour, il s'agit uniquement d'améliorations de documentation, de traductions ou de textes mineurs.
 
+## Version 0.9.2 (25/12/2026) - Version Bêta
+
+- **Compatibilité Jeedom 4.4+** : migration des alertes, modales et mises à jour du widget vers `jeeDialog`, `setJeeValues` et `jeedom.cmd.addUpdateFunction`, ainsi que compatibilité PHP 8.2+.
+- **Support Debian 13 (Trixie)** : extension de `os.max` à `13.99` dans `info.json`.
+- **Logs lorsque l'horloge est éteinte** : lorsque l'option *Silenciar errores en Centro de Mensajes* est activée, les erreurs de connexion HTTP hors ligne sont enregistrées en `warning` au lieu de `error`.
+- **Sécurité** : vérification d'appartenance au plugin `awtrixng` lors de la suppression de commandes prédéfinies, protection `.htaccess` des sauvegardes et validation hôte/port.
+
 ## Version 0.9.1 (29/11/2026) - Version Bêta
 
 - **Barre supérieure réorganisée** : menu déroulant **Outils** pour les actions secondaires, gardant les onglets alignés sur une seule ligne.

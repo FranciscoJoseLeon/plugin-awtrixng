@@ -4,6 +4,13 @@
 >
 > If there is no specific information about an update, it is solely due to documentation, translation, or minor text improvements.
 
+## Version 0.9.2 (2026-12-25) - Beta Release
+
+- **Jeedom 4.4+ Compatibility**: migrated alerts, dialogs, and dashboard widget updates to `jeeDialog`, `setJeeValues`, and `jeedom.cmd.addUpdateFunction`, plus PHP 8.2+ compatibility.
+- **Debian 13 (Trixie) Support**: raised `os.max` to `13.99` in `info.json`.
+- **Offline Clock Logging**: when *Silence errors in Message Center* is enabled, offline HTTP connection failures are logged as `warning` instead of `error`.
+- **Security Hardening**: restricted preset command deletion to `awtrixng` commands, `.htaccess` protection for backups, and host/port validation.
+
 ## Version 0.9.1 (2026-11-29) - Beta Release
 
 - **Reorganized Top Toolbar**: grouped secondary utilities under a **Tools** dropdown so tabs always stay on a single clean row.
