@@ -579,7 +579,7 @@ try {
     if ($action == 'deletePresetNotificationCmd') {
         $cmdId = intval(init('cmd_id'));
         $cmd = cmd::byId($cmdId);
-        if (is_object($cmd)) {
+        if (is_object($cmd) && $cmd->getEqType() === 'awtrixng') {
             $cmd->remove();
             ajax::success(array('deleted' => true));
         }
