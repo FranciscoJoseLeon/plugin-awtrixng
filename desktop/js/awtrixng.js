@@ -2560,7 +2560,7 @@ function renderSoundCards(filterCategory) {
     });
 
     if (filtered.length === 0) {
-        container.html('<div class="col-xs-12 text-center text-muted" style="padding: 20px;">No hay sonidos en esta categoría.</div>');
+        container.html('<div class="col-xs-12 text-center text-muted" style="padding: 20px;">{{No hay sonidos en esta categoría.}}</div>');
         return;
     }
 
@@ -2584,8 +2584,8 @@ function renderSoundCards(filterCategory) {
                             '<span class="label label-success" style="font-size: 9px;">MP3 (' + item.mp3_file + ')</span>' +
                         '</div>' +
                         '<div style="margin-top: auto; display: flex; gap: 5px; flex-wrap: wrap;">' +
-                            '<button type="button" class="btn btn-xs btn-primary bt_playSoundClock" data-sound="' + item.id + '" data-rtttl="' + encodeURIComponent(item.rtttl) + '" title="Reproducir este sonido ahora mismo en la pantalla"><i class="fas fa-play"></i> Probar</button>' +
-                            '<button type="button" class="btn btn-xs btn-default bt_copySoundTag" data-name="' + item.name + '" data-sound="' + item.id + '" data-rtttl="' + encodeURIComponent(item.rtttl) + '" title="Copiar comando listo para pegar en un Escenario de Jeedom"><i class="far fa-copy"></i> Copiar</button>' +
+                            '<button type="button" class="btn btn-xs btn-primary bt_playSoundClock" data-sound="' + item.id + '" data-rtttl="' + encodeURIComponent(item.rtttl) + '" title="{{Reproducir este sonido ahora mismo en la pantalla}}"><i class="fas fa-play"></i> {{Probar}}</button>' +
+                            '<button type="button" class="btn btn-xs btn-default bt_copySoundTag" data-name="' + item.name + '" data-sound="' + item.id + '" data-rtttl="' + encodeURIComponent(item.rtttl) + '" title="{{Copiar comando listo para pegar en un Escenario de Jeedom}}"><i class="far fa-copy"></i> {{Copiar}}</button>' +
                         '</div>' +
                     '</div>' +
                 '</div>' +
@@ -2599,7 +2599,7 @@ function renderCustomRtttlTable(items) {
     tbody.empty();
 
     if (!items || items.length === 0) {
-        tbody.html('<tr><td colspan="3" class="text-center text-muted" style="padding: 15px;">Sin melodías personalizadas añadidas.</td></tr>');
+        tbody.html('<tr><td colspan="3" class="text-center text-muted" style="padding: 15px;">{{Sin melodías personalizadas añadidas.}}</td></tr>');
         return;
     }
 
@@ -2609,8 +2609,8 @@ function renderCustomRtttlTable(items) {
                 '<td><strong>' + item.name + '</strong></td>' +
                 '<td><code style="font-size: 10px; word-break: break-all;">' + item.code.substring(0, 32) + (item.code.length > 32 ? '...' : '') + '</code></td>' +
                 '<td style="text-align: right;">' +
-                    '<button type="button" class="btn btn-xs btn-info bt_playSoundClock" data-sound="' + encodeURIComponent(item.code) + '" style="margin-right: 3px;" title="Probar sonido"><i class="fas fa-play"></i></button>' +
-                    '<button type="button" class="btn btn-xs btn-danger bt_deleteCustomRtttl" data-id="' + item.id + '" title="Eliminar"><i class="fas fa-trash-alt"></i></button>' +
+                    '<button type="button" class="btn btn-xs btn-info bt_playSoundClock" data-sound="' + encodeURIComponent(item.code) + '" style="margin-right: 3px;" title="{{Probar sonido}}"><i class="fas fa-play"></i></button>' +
+                    '<button type="button" class="btn btn-xs btn-danger bt_deleteCustomRtttl" data-id="' + item.id + '" title="{{Eliminar}}"><i class="fas fa-trash-alt"></i></button>' +
                 '</td>' +
             '</tr>';
         tbody.append(row);
@@ -2622,7 +2622,7 @@ function renderDeviceAudioFilesTable(files) {
     tbody.empty();
 
     if (!files || files.length === 0) {
-        tbody.html('<tr><td colspan="3" class="text-center text-muted" style="padding: 15px;">Sin archivos de audio detectados en el almacenamiento del reloj.</td></tr>');
+        tbody.html('<tr><td colspan="3" class="text-center text-muted" style="padding: 15px;">{{Sin archivos de audio detectados en el almacenamiento del reloj.}}</td></tr>');
         return;
     }
 
@@ -2633,8 +2633,8 @@ function renderDeviceAudioFilesTable(files) {
                 '<td><i class="far fa-file-audio text-primary"></i> <strong>' + f.name + '</strong></td>' +
                 '<td>' + sizeKb + '</td>' +
                 '<td style="text-align: right;">' +
-                    '<button type="button" class="btn btn-xs btn-info bt_playSoundClock" data-sound="' + f.name + '" style="margin-right: 3px;" title="Reproducir archivo MP3 en el reloj"><i class="fas fa-play"></i></button>' +
-                    '<button type="button" class="btn btn-xs btn-danger bt_deleteDeviceAudioFile" data-filename="' + f.name + '" title="Eliminar del almacenamiento del reloj"><i class="fas fa-trash-alt"></i></button>' +
+                    '<button type="button" class="btn btn-xs btn-info bt_playSoundClock" data-sound="' + f.name + '" style="margin-right: 3px;" title="{{Reproducir archivo MP3 en el reloj}}"><i class="fas fa-play"></i></button>' +
+                    '<button type="button" class="btn btn-xs btn-danger bt_deleteDeviceAudioFile" data-filename="' + f.name + '" title="{{Eliminar del almacenamiento del reloj}}"><i class="fas fa-trash-alt"></i></button>' +
                 '</td>' +
             '</tr>';
         tbody.append(row);

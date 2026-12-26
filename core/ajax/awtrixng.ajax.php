@@ -418,7 +418,7 @@ try {
         }
 
         $detail = !empty($curlErr) ? $curlErr : (!empty($res) ? $res : "HTTP {$code}");
-        throw new Exception(__("Error al comunicar con la pantalla Awtrix NG en {$v1Url}: {$detail}", __FILE__));
+        throw new Exception(__('Error al comunicar con la pantalla Awtrix NG en', __FILE__) . " {$v1Url}: {$detail}");
     }
 
     if ($action == 'sendBroadcastNotification') {

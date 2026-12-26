@@ -131,7 +131,7 @@ class awtrixng extends eqLogic {
         }
 
         if (!is_array($v1Device) && !is_array($legacyStats)) {
-            throw new Exception(__("No se pudo establecer comunicación con el panel Awtrix en http://{$ip}:{$port}", __FILE__));
+            throw new Exception(__('No se pudo establecer comunicación con el panel Awtrix en', __FILE__) . " http://{$ip}:{$port}");
         }
 
         $raw = is_array($v1Device) ? $v1Device : $legacyStats;

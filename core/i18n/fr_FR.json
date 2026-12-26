@@ -986,7 +986,17 @@
     "¿Deseas instalar los 15 archivos MP3 de la biblioteca domótica en el almacenamiento interno de tu reloj? (Recomendado para Ulanzi TC002 o ESP32 con DAC).": "Voulez-vous installer les 15 fichiers MP3 de la bibliothèque domotique dans le stockage interne de votre horloge ? (Recommandé pour Ulanzi TC002 ou ESP32 avec DAC).",
     "Instalando MP3s...": "Installation des MP3...",
     "¡Instalación completada!": "Installation terminée !",
-    "archivos MP3 copiados al reloj.": "fichiers MP3 copiés sur l'horloge."
+    "archivos MP3 copiados al reloj.": "fichiers MP3 copiés sur l'horloge.",
+    "No hay sonidos en esta categoría.": "Aucun son dans cette catégorie.",
+    "Reproducir este sonido ahora mismo en la pantalla": "Jouer ce son immédiatement sur l'écran",
+    "Copiar comando listo para pegar en un Escenario de Jeedom": "Copier la commande prête à coller dans un Scénario Jeedom",
+    "Copiar": "Copier",
+    "Sin melodías personalizadas añadidas.": "Aucune mélodie personnalisée ajoutée.",
+    "Probar sonido": "Tester le son",
+    "Eliminar": "Supprimer",
+    "Sin archivos de audio detectados en el almacenamiento del reloj.": "Aucun fichier audio détecté dans le stockage de l'horloge.",
+    "Reproducir archivo MP3 en el reloj": "Lire le fichier MP3 sur l'horloge",
+    "Eliminar del almacenamiento del reloj": "Supprimer du stockage de l'horloge"
   },
   "plugins/awtrixng/plugin_info/configuration.php": {
     "Documentación oficial de Awtrix NG": "Documentation officielle d'Awtrix NG",
@@ -1118,7 +1128,8 @@
     "Offline": "Hors ligne",
     "Sonido MP3 o RTTTL...": "Son MP3 ou RTTTL...",
     "Dirección IP o hostname no válido": "Adresse IP ou nom d'hôte invalide",
-    "Puerto HTTP no válido (1-65535)": "Port HTTP invalide (1-65535)"
+    "Puerto HTTP no válido (1-65535)": "Port HTTP invalide (1-65535)",
+    "No se pudo establecer comunicación con el panel Awtrix en": "Impossible d'établir la communication avec le panneau Awtrix sur"
   },
   "plugins/awtrixng/core/ajax/awtrixng.ajax.php": {
     "401 - Acceso no autorizado": "401 - Accès non autorisé",
@@ -1161,7 +1172,8 @@
     "Notificación enviada correctamente a tu pantalla Awtrix NG": "Notification envoyée avec succès à votre écran Awtrix NG",
     "Panel no encontrado": "Panneau introuvable",
     "Solo se admiten archivos de audio .mp3 o .wav": "Seuls les fichiers audio .mp3 ou .wav sont acceptés",
-    "Sonido enviado al reloj": "Son envoyé à l'horloge"
+    "Sonido enviado al reloj": "Son envoyé à l'horloge",
+    "Error al comunicar con la pantalla Awtrix NG en": "Erreur lors de la communication avec l'écran Awtrix NG sur"
   },
   "App desactivada y eliminada del carrusel.": "App désactivée et supprimée du carrousel.",
   "plugins/awtrixng/core/template/dashboard/awtrixng.html": {

@@ -986,7 +986,17 @@
     "¿Deseas instalar los 15 archivos MP3 de la biblioteca domótica en el almacenamiento interno de tu reloj? (Recomendado para Ulanzi TC002 o ESP32 con DAC).": "Do you want to install the 15 MP3 files from the smart-home library into your clock internal storage? (Recommended for Ulanzi TC002 or ESP32 with DAC).",
     "Instalando MP3s...": "Installing MP3s...",
     "¡Instalación completada!": "Installation complete!",
-    "archivos MP3 copiados al reloj.": "MP3 files copied to the clock."
+    "archivos MP3 copiados al reloj.": "MP3 files copied to the clock.",
+    "No hay sonidos en esta categoría.": "No sounds in this category.",
+    "Reproducir este sonido ahora mismo en la pantalla": "Play this sound right now on the display",
+    "Copiar comando listo para pegar en un Escenario de Jeedom": "Copy command ready to paste into a Jeedom Scenario",
+    "Copiar": "Copy",
+    "Sin melodías personalizadas añadidas.": "No custom melodies added.",
+    "Probar sonido": "Test sound",
+    "Eliminar": "Delete",
+    "Sin archivos de audio detectados en el almacenamiento del reloj.": "No audio files detected in clock storage.",
+    "Reproducir archivo MP3 en el reloj": "Play MP3 file on the clock",
+    "Eliminar del almacenamiento del reloj": "Delete from clock storage"
   },
   "plugins/awtrixng/plugin_info/configuration.php": {
     "Documentación oficial de Awtrix NG": "Official Awtrix NG Documentation",
@@ -1118,7 +1128,8 @@
     "Offline": "Offline",
     "Sonido MP3 o RTTTL...": "MP3 or RTTTL sound...",
     "Dirección IP o hostname no válido": "Invalid IP address or hostname",
-    "Puerto HTTP no válido (1-65535)": "Invalid HTTP port (1-65535)"
+    "Puerto HTTP no válido (1-65535)": "Invalid HTTP port (1-65535)",
+    "No se pudo establecer comunicación con el panel Awtrix en": "Could not establish communication with the Awtrix panel at"
   },
   "plugins/awtrixng/core/ajax/awtrixng.ajax.php": {
     "401 - Acceso no autorizado": "401 - Unauthorized access",
@@ -1161,7 +1172,8 @@
     "Notificación enviada correctamente a tu pantalla Awtrix NG": "Notification sent successfully to your Awtrix NG display",
     "Panel no encontrado": "Panel not found",
     "Solo se admiten archivos de audio .mp3 o .wav": "Only .mp3 or .wav audio files are allowed",
-    "Sonido enviado al reloj": "Sound sent to clock"
+    "Sonido enviado al reloj": "Sound sent to clock",
+    "Error al comunicar con la pantalla Awtrix NG en": "Error communicating with the Awtrix NG display at"
   },
   "App desactivada y eliminada del carrusel.": "App disabled and removed from carousel.",
   "plugins/awtrixng/core/template/dashboard/awtrixng.html": {
