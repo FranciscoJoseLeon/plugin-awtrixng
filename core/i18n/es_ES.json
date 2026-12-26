@@ -970,7 +970,23 @@
     "Usar icono": "Usar icono",
     "¡Configuración copiada con éxito a:": "¡Configuración copiada con éxito a:",
     "¡Copia de seguridad restaurada correctamente en:": "¡Copia de seguridad restaurada correctamente en:",
-    "¡Copiado al portapapeles! Listo para pegar en tu escenario.": "¡Copiado al portapapeles! Listo para pegar en tu escenario."
+    "¡Copiado al portapapeles! Listo para pegar en tu escenario.": "¡Copiado al portapapeles! Listo para pegar en tu escenario.",
+    "Comando info asociado": "Comando info asociado",
+    "Elegir icono": "Elegir icono",
+    "Sonido enviado al reloj correctamente": "Sonido enviado al reloj correctamente",
+    "¡Copiado al portapapeles! Listo para pegar en tu escenario:": "¡Copiado al portapapeles! Listo para pegar en tu escenario:",
+    "Melodía RTTTL guardada con éxito": "Melodía RTTTL guardada con éxito",
+    "¿Deseas eliminar esta melodía personalizada?": "¿Deseas eliminar esta melodía personalizada?",
+    "Melodía eliminada": "Melodía eliminada",
+    "Subiendo": "Subiendo",
+    "Archivo MP3 subido correctamente a tu pantalla Awtrix NG": "Archivo MP3 subido correctamente a tu pantalla Awtrix NG",
+    "¿Deseas eliminar el archivo": "¿Deseas eliminar el archivo",
+    "de la memoria del reloj?": "de la memoria del reloj?",
+    "Archivo eliminado de la pantalla": "Archivo eliminado de la pantalla",
+    "¿Deseas instalar los 15 archivos MP3 de la biblioteca domótica en el almacenamiento interno de tu reloj? (Recomendado para Ulanzi TC002 o ESP32 con DAC).": "¿Deseas instalar los 15 archivos MP3 de la biblioteca domótica en el almacenamiento interno de tu reloj? (Recomendado para Ulanzi TC002 o ESP32 con DAC).",
+    "Instalando MP3s...": "Instalando MP3s...",
+    "¡Instalación completada!": "¡Instalación completada!",
+    "archivos MP3 copiados al reloj.": "archivos MP3 copiados al reloj."
   },
   "plugins/awtrixng/plugin_info/configuration.php": {
     "Documentación oficial de Awtrix NG": "Documentación oficial de Awtrix NG",
@@ -1100,7 +1116,9 @@
     "Reloj / Carrusel": "Reloj / Carrusel",
     "Online": "En línea",
     "Offline": "Desconectado",
-    "Sonido MP3 o RTTTL...": "Sonido MP3 o RTTTL..."
+    "Sonido MP3 o RTTTL...": "Sonido MP3 o RTTTL...",
+    "Dirección IP o hostname no válido": "Dirección IP o hostname no válido",
+    "Puerto HTTP no válido (1-65535)": "Puerto HTTP no válido (1-65535)"
   },
   "plugins/awtrixng/core/ajax/awtrixng.ajax.php": {
     "401 - Acceso no autorizado": "401 - Acceso no autorizado",

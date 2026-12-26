@@ -2685,7 +2685,7 @@ $(document).on('click', '.bt_playSoundClock', function() {
             if (data.state != 'ok') {
                 jeeDialog.toast({message: data.result, level: 'danger'});
             } else {
-                jeeDialog.toast({message: 'Sonido enviado al reloj correctamente', level: 'success'});
+                jeeDialog.toast({message: '{{Sonido enviado al reloj correctamente}}', level: 'success'});
             }
         }
     });
@@ -2704,7 +2704,7 @@ $(document).on('click', '.bt_copySoundTag', function() {
     
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(tag).then(function() {
-            jeeDialog.toast({message: '¡Copiado al portapapeles! Listo para pegar en tu escenario: ' + tag, level: 'success'});
+            jeeDialog.toast({message: '{{¡Copiado al portapapeles! Listo para pegar en tu escenario:}} ' + tag, level: 'success'});
         });
     } else {
         var tempInput = $('<input>');
@@ -2712,7 +2712,7 @@ $(document).on('click', '.bt_copySoundTag', function() {
         tempInput.val(tag).select();
         document.execCommand('copy');
         tempInput.remove();
-        jeeDialog.toast({message: '¡Copiado al portapapeles! Listo para pegar en tu escenario: ' + tag, level: 'success'});
+        jeeDialog.toast({message: '{{¡Copiado al portapapeles! Listo para pegar en tu escenario:}} ' + tag, level: 'success'});
     }
 });
 
@@ -2746,7 +2746,7 @@ $('#form_add_custom_rtttl').on('submit', function(e) {
                 $('#input_rtttl_name').val('');
                 $('#input_rtttl_code').val('');
                 renderCustomRtttlTable(data.result);
-                jeeDialog.toast({message: 'Melodía RTTTL guardada con éxito', level: 'success'});
+                jeeDialog.toast({message: '{{Melodía RTTTL guardada con éxito}}', level: 'success'});
             }
         }
     });
@@ -2757,7 +2757,7 @@ $(document).on('click', '.bt_deleteCustomRtttl', function() {
     var itemKey = $(this).data('id');
     var eqId = getAwtrixCurrentEqLogicId();
 
-    bootbox.confirm('¿Deseas eliminar esta melodía personalizada?', function(result) {
+    bootbox.confirm('{{¿Deseas eliminar esta melodía personalizada?}}', function(result) {
         if (!result) return;
         $.ajax({
             type: 'POST',
@@ -2777,7 +2777,7 @@ $(document).on('click', '.bt_deleteCustomRtttl', function() {
                     jeeDialog.toast({message: data.result, level: 'danger'});
                 } else {
                     renderCustomRtttlTable(data.result);
-                    jeeDialog.toast({message: 'Melodía eliminada', level: 'success'});
+                    jeeDialog.toast({message: '{{Melodía eliminada}}', level: 'success'});
                 }
             }
         });
@@ -2803,7 +2803,7 @@ $('#input_upload_mp3_file').on('change', function() {
     formData.append('ip', ip);
     formData.append('audio_file', file);
 
-    $('#label_selected_mp3_name').html('<i class="fas fa-spinner fa-spin"></i> Subiendo ' + file.name + '...');
+    $('#label_selected_mp3_name').html('<i class="fas fa-spinner fa-spin"></i> {{Subiendo}} ' + file.name + '...');
 
     $.ajax({
         type: 'POST',
@@ -2821,7 +2821,7 @@ $('#input_upload_mp3_file').on('change', function() {
             if (data.state != 'ok') {
                 jeeDialog.toast({message: data.result, level: 'danger'});
             } else {
-                jeeDialog.toast({message: 'Archivo MP3 subido correctamente a tu pantalla Awtrix NG', level: 'success'});
+                jeeDialog.toast({message: '{{Archivo MP3 subido correctamente a tu pantalla Awtrix NG}}', level: 'success'});
                 loadSoundLibrary();
             }
         }
@@ -2834,7 +2834,7 @@ $(document).on('click', '.bt_deleteDeviceAudioFile', function() {
     var eqId = getAwtrixCurrentEqLogicId();
     var ip = $.trim($('#input_device_ip').val());
 
-    bootbox.confirm('¿Deseas eliminar el archivo ' + fileName + ' de la memoria del reloj?', function(result) {
+    bootbox.confirm('{{¿Deseas eliminar el archivo}} ' + fileName + ' {{de la memoria del reloj?}}', function(result) {
         if (!result) return;
         $.ajax({
             type: 'POST',
@@ -2855,7 +2855,7 @@ $(document).on('click', '.bt_deleteDeviceAudioFile', function() {
                 if (data.state != 'ok') {
                     jeeDialog.toast({message: data.result, level: 'danger'});
                 } else {
-                    jeeDialog.toast({message: 'Archivo eliminado de la pantalla', level: 'success'});
+                    jeeDialog.toast({message: '{{Archivo eliminado de la pantalla}}', level: 'success'});
                     loadSoundLibrary();
                 }
             }
@@ -2873,11 +2873,11 @@ $('#bt_installAllMP3sToClock').on('click', function() {
     var eqId = getAwtrixCurrentEqLogicId();
     var ip = $.trim($('#input_device_ip').val());
 
-    bootbox.confirm('¿Deseas instalar los 15 archivos MP3 de la biblioteca domótica en el almacenamiento interno de tu reloj? (Recomendado para Ulanzi TC002 o ESP32 con DAC).', function(result) {
+    bootbox.confirm('{{¿Deseas instalar los 15 archivos MP3 de la biblioteca domótica en el almacenamiento interno de tu reloj? (Recomendado para Ulanzi TC002 o ESP32 con DAC).}}', function(result) {
         if (!result) return;
         var btn = $('#bt_installAllMP3sToClock');
         var oldHtml = btn.html();
-        btn.html('<i class="fas fa-spinner fa-spin"></i> Instalando MP3s...').prop('disabled', true);
+        btn.html('<i class="fas fa-spinner fa-spin"></i> {{Instalando MP3s...}}').prop('disabled', true);
 
         $.ajax({
             type: 'POST',
@@ -2898,7 +2898,7 @@ $('#bt_installAllMP3sToClock').on('click', function() {
                 if (data.state != 'ok') {
                     jeeDialog.toast({message: data.result, level: 'danger'});
                 } else {
-                    jeeDialog.toast({message: '¡Instalación completada! ' + data.result.uploaded + ' archivos MP3 copiados al reloj.', level: 'success'});
+                    jeeDialog.toast({message: '{{¡Instalación completada!}} ' + data.result.uploaded + ' {{archivos MP3 copiados al reloj.}}', level: 'success'});
                     loadSoundLibrary();
                 }
             }

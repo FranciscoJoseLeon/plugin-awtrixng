@@ -970,7 +970,23 @@
     "Usar icono": "Use icon",
     "¡Configuración copiada con éxito a:": "Configuration copied successfully to:",
     "¡Copia de seguridad restaurada correctamente en:": "Backup restored successfully on:",
-    "¡Copiado al portapapeles! Listo para pegar en tu escenario.": "Copied to clipboard! Ready to paste into your scenario."
+    "¡Copiado al portapapeles! Listo para pegar en tu escenario.": "Copied to clipboard! Ready to paste into your scenario.",
+    "Comando info asociado": "Associated info command",
+    "Elegir icono": "Choose icon",
+    "Sonido enviado al reloj correctamente": "Sound sent to clock successfully",
+    "¡Copiado al portapapeles! Listo para pegar en tu escenario:": "Copied to clipboard! Ready to paste into your scenario:",
+    "Melodía RTTTL guardada con éxito": "RTTTL melody saved successfully",
+    "¿Deseas eliminar esta melodía personalizada?": "Do you want to delete this custom melody?",
+    "Melodía eliminada": "Melody deleted",
+    "Subiendo": "Uploading",
+    "Archivo MP3 subido correctamente a tu pantalla Awtrix NG": "MP3 file uploaded successfully to your Awtrix NG display",
+    "¿Deseas eliminar el archivo": "Do you want to delete the file",
+    "de la memoria del reloj?": "from the clock memory?",
+    "Archivo eliminado de la pantalla": "File deleted from display",
+    "¿Deseas instalar los 15 archivos MP3 de la biblioteca domótica en el almacenamiento interno de tu reloj? (Recomendado para Ulanzi TC002 o ESP32 con DAC).": "Do you want to install the 15 MP3 files from the smart-home library into your clock internal storage? (Recommended for Ulanzi TC002 or ESP32 with DAC).",
+    "Instalando MP3s...": "Installing MP3s...",
+    "¡Instalación completada!": "Installation complete!",
+    "archivos MP3 copiados al reloj.": "MP3 files copied to the clock."
   },
   "plugins/awtrixng/plugin_info/configuration.php": {
     "Documentación oficial de Awtrix NG": "Official Awtrix NG Documentation",
@@ -1004,7 +1020,7 @@
   },
   "plugins/awtrixng/core/class/awtrixng.class.php": {
     "Debes introducir una dirección IP o hostname válido.": "You must enter a valid IP address or hostname.",
-    "No se pudo establecer comunicación con el panel Awtrix en http://{$ip}:{$port}": "No se pudo establecer comunicación con el panel Awtrix en http://{$ip}:{$port}",
+    "No se pudo establecer comunicación con el panel Awtrix en http://{$ip}:{$port}": "Could not establish communication with the Awtrix panel at http://{$ip}:{$port}",
     "Conexión": "Connection",
     "Batería": "Battery",
     "Luminosidad": "Brightness (Lux)",
@@ -1100,13 +1116,15 @@
     "Reloj / Carrusel": "Clock / Carousel",
     "Online": "Online",
     "Offline": "Offline",
-    "Sonido MP3 o RTTTL...": "MP3 or RTTTL sound..."
+    "Sonido MP3 o RTTTL...": "MP3 or RTTTL sound...",
+    "Dirección IP o hostname no válido": "Invalid IP address or hostname",
+    "Puerto HTTP no válido (1-65535)": "Invalid HTTP port (1-65535)"
   },
   "plugins/awtrixng/core/ajax/awtrixng.ajax.php": {
     "401 - Acceso no autorizado": "401 - Unauthorized access",
     "Debes introducir una dirección IP válida": "You must enter a valid IP address",
     "Notificación enviada correctamente a tu pantalla Awtrix": "Notification successfully sent to your Awtrix display",
-    "Error al enviar notificación a {$url} (HTTP {$code})": "Error al enviar notificación a {$url} (HTTP {$code})",
+    "Error al enviar notificación a {$url} (HTTP {$code})": "Error sending notification to {$url} (HTTP {$code})",
     "No se encontró el panel de origen seleccionado.": "Selected source panel not found.",
     "No se encontró el panel de destino seleccionado.": "Selected target panel not found.",
     "No hay otros paneles destino disponibles para copiar la configuración.": "No other target panels available to copy configuration to.",

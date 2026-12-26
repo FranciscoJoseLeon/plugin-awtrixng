@@ -970,7 +970,23 @@
     "Usar icono": "Utiliser l’icône",
     "¡Configuración copiada con éxito a:": "Configuration copiée avec succès vers :",
     "¡Copia de seguridad restaurada correctamente en:": "Sauvegarde restaurée avec succès sur :",
-    "¡Copiado al portapapeles! Listo para pegar en tu escenario.": "Copié dans le presse-papiers ! Prêt à être collé dans votre scénario."
+    "¡Copiado al portapapeles! Listo para pegar en tu escenario.": "Copié dans le presse-papiers ! Prêt à être collé dans votre scénario.",
+    "Comando info asociado": "Commande info associée",
+    "Elegir icono": "Choisir une icône",
+    "Sonido enviado al reloj correctamente": "Son envoyé à l'horloge avec succès",
+    "¡Copiado al portapapeles! Listo para pegar en tu escenario:": "Copié dans le presse-papiers ! Prêt à coller dans votre scénario :",
+    "Melodía RTTTL guardada con éxito": "Mélodie RTTTL enregistrée avec succès",
+    "¿Deseas eliminar esta melodía personalizada?": "Voulez-vous supprimer cette mélodie personnalisée ?",
+    "Melodía eliminada": "Mélodie supprimée",
+    "Subiendo": "Envoi en cours",
+    "Archivo MP3 subido correctamente a tu pantalla Awtrix NG": "Fichier MP3 envoyé avec succès sur votre écran Awtrix NG",
+    "¿Deseas eliminar el archivo": "Voulez-vous supprimer le fichier",
+    "de la memoria del reloj?": "de la mémoire de l'horloge ?",
+    "Archivo eliminado de la pantalla": "Fichier supprimé de l'écran",
+    "¿Deseas instalar los 15 archivos MP3 de la biblioteca domótica en el almacenamiento interno de tu reloj? (Recomendado para Ulanzi TC002 o ESP32 con DAC).": "Voulez-vous installer les 15 fichiers MP3 de la bibliothèque domotique dans le stockage interne de votre horloge ? (Recommandé pour Ulanzi TC002 ou ESP32 avec DAC).",
+    "Instalando MP3s...": "Installation des MP3...",
+    "¡Instalación completada!": "Installation terminée !",
+    "archivos MP3 copiados al reloj.": "fichiers MP3 copiés sur l'horloge."
   },
   "plugins/awtrixng/plugin_info/configuration.php": {
     "Documentación oficial de Awtrix NG": "Documentation officielle d'Awtrix NG",
@@ -1004,7 +1020,7 @@
   },
   "plugins/awtrixng/core/class/awtrixng.class.php": {
     "Debes introducir una dirección IP o hostname válido.": "Vous devez saisir une adresse IP ou un hostname valide.",
-    "No se pudo establecer comunicación con el panel Awtrix en http://{$ip}:{$port}": "No se pudo establecer comunicación con el panel Awtrix en http://{$ip}:{$port}",
+    "No se pudo establecer comunicación con el panel Awtrix en http://{$ip}:{$port}": "Impossible d'établir la communication avec le panneau Awtrix sur http://{$ip}:{$port}",
     "Conexión": "Connexion",
     "Batería": "Batterie",
     "Luminosidad": "Luminosité",
@@ -1100,13 +1116,15 @@
     "Reloj / Carrusel": "Horloge / Carrousel",
     "Online": "En ligne",
     "Offline": "Hors ligne",
-    "Sonido MP3 o RTTTL...": "Son MP3 ou RTTTL..."
+    "Sonido MP3 o RTTTL...": "Son MP3 ou RTTTL...",
+    "Dirección IP o hostname no válido": "Adresse IP ou nom d'hôte invalide",
+    "Puerto HTTP no válido (1-65535)": "Port HTTP invalide (1-65535)"
   },
   "plugins/awtrixng/core/ajax/awtrixng.ajax.php": {
     "401 - Acceso no autorizado": "401 - Accès non autorisé",
     "Debes introducir una dirección IP válida": "Vous devez saisir une adresse IP valide",
     "Notificación enviada correctamente a tu pantalla Awtrix": "Notification envoyée avec succès à votre écran Awtrix",
-    "Error al enviar notificación a {$url} (HTTP {$code})": "Error al enviar notificación a {$url} (HTTP {$code})",
+    "Error al enviar notificación a {$url} (HTTP {$code})": "Erreur lors de l'envoi de la notification à {$url} (HTTP {$code})",
     "No se encontró el panel de origen seleccionado.": "Le panneau source sélectionné est introuvable.",
     "No se encontró el panel de destino seleccionado.": "Le panneau de destination sélectionné est introuvable.",
     "No hay otros paneles destino disponibles para copiar la configuración.": "Aucun autre panneau de destination disponible pour copier la configuration.",
